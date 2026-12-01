@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agropet Moreira | São João da Boa Vista - SP</title>
+    <meta name="description" content="Agropet Moreira em São João da Boa Vista - SP. Rações, pets, pescaria e itens para chácara com atendimento até às 19:00.">
+    <meta name="theme-color" content="#5E1414">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #7A1C1C;
+            --wine-deep: #3A0A0A;
+            --wine-night: #260606;
+            --olive: #2F5233;
+            --olive-deep: #17291A;
+            --olive-light: #5E8F65;
+            --mustard: #F0B93A;
+            --mustard-deep: #C98F10;
+            --cream: #FBF6EC;
+            --paper: #FFFDF8;
+            --ink: #1C1917;
+            --ink-soft: #4A443F;
+            --line: #E6DCC8;
+            --r: 28px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            background: var(--cream); color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid #1D4ED8; outline-offset: 3px; }
+
+        .skip-link {
+            position: absolute; left: -9999px; top: 12px; background: var(--ink); color: #fff;
+            padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; z-index: 9999;
+        }
+        .skip-link:focus { left: 16px; }
+
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 5%; }
+
+        /* ===== BARRA DE AVISO (marquee) ===== */
+        .ticker { background: var(--wine-night); color: var(--mustard); overflow: hidden; white-space: nowrap; font-size: 0.78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+        .ticker-track { display: inline-flex; padding: 9px 0; animation: slide 38s linear infinite; }
+        .ticker-track span { padding: 0 22px; }
+        .ticker-track span::after { content: '✦'; margin-left: 44px; color: #fff; opacity: .5; }
+        .ticker.light { background: var(--mustard); color: var(--wine-night); font-size: 1rem; }
+        .ticker.light .ticker-track { padding: 16px 0; animation-duration: 46s; }
+        .ticker.light .ticker-track span { font-family: 'Fraunces', serif; font-weight: 900; text-transform: none; letter-spacing: 0; font-size: 1.5rem; }
+        .ticker.light .ticker-track span::after { color: var(--wine); opacity: 1; }
+        @keyframes slide { to { transform: translateX(-50%); } }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(251, 246, 236, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s;
+        }
+        .site-header.scrolled { border-color: var(--line); box-shadow: 0 10px 30px rgba(58, 10, 10, 0.08); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+        .logo-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-link img { height: 52px; width: auto; display: block; object-fit: contain; }
+        .logo-caption { font-size: 0.7rem; font-weight: 800; color: var(--wine); letter-spacing: 1.2px; line-height: 1.3; }
+        .main-nav { display: flex; gap: 30px; }
+        .main-nav a { text-decoration: none; font-weight: 700; font-size: 0.9rem; position: relative; padding: 4px 0; }
+        .main-nav a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: var(--mustard); transform: scaleX(0); transform-origin: left; transition: transform .3s; border-radius: 3px; }
+        .main-nav a:hover::after { transform: scaleX(1); }
+        .header-cta {
+            background: var(--wine); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.85rem;
+            padding: 12px 20px; border-radius: 999px; white-space: nowrap; transition: transform .2s, background .2s;
+        }
+        .header-cta:hover { background: var(--wine-deep); transform: translateY(-2px); }
+
+        /* ===== HERO ===== */
+        .hero { position: relative; padding: clamp(36px, 6vw, 70px) 0 clamp(60px, 8vw, 110px); overflow: hidden; }
+        .hero::before {
+            content: ''; position: absolute; width: 720px; height: 720px; right: -220px; top: -260px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(240, 185, 58, 0.35), transparent 65%); pointer-events: none;
+        }
+        .hero::after {
+            content: ''; position: absolute; width: 520px; height: 520px; left: -200px; bottom: -220px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(94, 143, 101, 0.28), transparent 65%); pointer-events: none;
+        }
+        .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line);
+            padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--wine); margin-bottom: 22px;
+        }
+        .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #2DBE60; animation: ping 2s infinite; }
+        @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(45, 190, 96, .6); } 80%, 100% { box-shadow: 0 0 0 10px rgba(45, 190, 96, 0); } }
+
+        .hero h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1.02; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 22px; }
+        .hero h1 .w { color: var(--wine); font-style: italic; position: relative; white-space: nowrap; }
+        .hero h1 .w svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 14px; }
+        .hero h1 .o { color: var(--olive); font-style: italic; }
+        .hero-lead { font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: var(--ink-soft); max-width: 520px; margin-bottom: 30px; }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+            font-family: inherit; font-weight: 800; font-size: 0.98rem; padding: 16px 28px; border-radius: 999px;
+            border: 2px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+        }
+        .btn-primary { background: var(--olive); color: #fff; box-shadow: 0 12px 28px rgba(47, 82, 51, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--olive-deep); box-shadow: 0 18px 36px rgba(47, 82, 51, 0.5); }
+        .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+        .btn-outline:hover { background: var(--ink); color: #fff; transform: translateY(-3px); }
+        .btn-mustard { background: var(--mustard); color: var(--wine-night); box-shadow: 0 12px 28px rgba(240, 185, 58, 0.4); }
+        .btn-mustard:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(240, 185, 58, 0.55); }
+
+        .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px; padding-top: 24px; border-top: 1px dashed #CDBF9F; }
+        .fact { font-size: 0.86rem; color: var(--ink-soft); }
+        .fact strong { display: block; font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--ink); }
+
+        /* Colagem */
+        .collage { position: relative; aspect-ratio: 1 / 1.08; }
+        .pic { position: absolute; border-radius: 22px; overflow: hidden; border: 6px solid var(--paper); box-shadow: 0 24px 50px rgba(58, 10, 10, 0.25); background: var(--line); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+        .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pic.p1 { width: 66%; height: 62%; left: 0; top: 0; transform: rotate(-4deg); z-index: 2; }
+        .pic.p2 { width: 52%; height: 44%; right: 0; top: 14%; transform: rotate(5deg); z-index: 3; }
+        .pic.p3 { width: 58%; height: 40%; left: 18%; bottom: 0; transform: rotate(-2deg); z-index: 4; }
+        .collage:hover .p1 { transform: rotate(-7deg) translate(-8px, -6px); }
+        .collage:hover .p2 { transform: rotate(8deg) translate(8px, -6px); }
+        .collage:hover .p3 { transform: rotate(0deg) translateY(8px); }
+
+        .stamp { position: absolute; right: -6px; bottom: 14%; z-index: 6; width: 128px; height: 128px; }
+        .stamp svg.ring { width: 100%; height: 100%; animation: spin 18s linear infinite; }
+        .stamp .core { position: absolute; inset: 24px; background: var(--wine); color: var(--mustard); border-radius: 50%; display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 900; font-size: 1.5rem; line-height: 1; text-align: center; box-shadow: 0 10px 24px rgba(122, 28, 28, 0.45); }
+        .stamp .core small { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.55rem; letter-spacing: 1px; color: #fff; font-weight: 800; margin-top: 2px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== SEÇÕES ===== */
+        section { padding: clamp(64px, 8vw, 110px) 0; }
+        .kicker { display: block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--olive); margin-bottom: 12px; }
+        .title { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; font-weight: 900; letter-spacing: -1px; }
+        .title em { font-style: italic; color: var(--wine); }
+        .sub { color: var(--ink-soft); max-width: 560px; margin-top: 14px; }
+        .sec-head { margin-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+
+        /* ===== BENTO ===== */
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip-btn { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all .2s; }
+        .chip-btn:hover { background: var(--mustard); border-color: var(--mustard); }
+        .chip-btn.active { background: var(--ink); color: #fff; }
+
+        .bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 250px; gap: 18px; grid-auto-flow: dense; }
+        .tile { position: relative; border-radius: var(--r); overflow: hidden; background: var(--line); cursor: zoom-in; isolation: isolate; }
+        .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .8, .2, 1); z-index: -2; }
+        .tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(38, 6, 6, 0) 35%, rgba(38, 6, 6, 0.88) 100%); transition: opacity .4s; }
+        .tile:hover img { transform: scale(1.09); }
+        .tile.hide { display: none; }
+        .t1 { grid-column: span 7; grid-row: span 2; }
+        .t2 { grid-column: span 5; }
+        .t3 { grid-column: span 5; }
+        .t4 { grid-column: span 4; grid-row: span 2; }
+        .t5 { grid-column: span 4; }
+        .t6 { grid-column: span 4; }
+        .t7 { grid-column: span 4; }
+        .t8 { grid-column: span 4; }
+        .bento.filtered .tile { grid-column: span 4; grid-row: span 1; }
+
+        .tile-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; color: #fff; transform: translateY(46px); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+        .tile:hover .tile-info, .tile:focus-within .tile-info { transform: none; }
+        .tile-tag { display: inline-block; background: var(--mustard); color: var(--wine-night); font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+        .tile-info h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+        .tile-info p { font-size: 0.88rem; color: #F1E6DA; margin-bottom: 14px; opacity: 0; transition: opacity .4s .05s; }
+        .tile:hover .tile-info p, .tile:focus-within .tile-info p { opacity: 1; }
+        .tile-wa { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--wine-deep); text-decoration: none; font-weight: 800; font-size: 0.82rem; padding: 9px 16px; border-radius: 999px; transition: background .2s, color .2s; }
+        .tile-wa:hover { background: #25D366; color: #fff; }
+
+        /* ===== PROPOSTA (vinho) ===== */
+        .dark { background: radial-gradient(900px 500px at 100% 0%, rgba(240, 185, 58, 0.16), transparent 60%), linear-gradient(160deg, var(--wine-night), var(--wine-deep) 55%, #4E1010); color: #fff; position: relative; overflow: hidden; }
+        .dark .kicker { color: var(--mustard); }
+        .dark .title em { color: var(--mustard); }
+        .dark .sub { color: #E7D6CE; }
+        .rows { border-top: 1px solid rgba(255, 255, 255, 0.18); }
+        .row { display: grid; grid-template-columns: 110px 1fr 1.2fr 56px; gap: 24px; align-items: center; padding: 34px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); transition: padding .35s, background .35s; text-decoration: none; color: inherit; }
+        .row:hover { padding-left: 18px; padding-right: 18px; background: rgba(255, 255, 255, 0.05); }
+        .row .num { font-family: 'Fraunces', serif; font-weight: 900; font-size: clamp(2.6rem, 5vw, 4rem); color: var(--mustard); line-height: 1; }
+        .row h3 { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 800; line-height: 1.1; }
+        .row p { color: #E7D6CE; font-size: 0.96rem; }
+        .row .arrow { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); display: grid; place-items: center; font-size: 1.4rem; transition: all .3s; }
+        .row:hover .arrow { background: var(--mustard); color: var(--wine-night); border-color: var(--mustard); transform: rotate(-45deg); }
+
+        /* ===== PASSOS ===== */
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+        .step { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 30px 24px; position: relative; transition: transform .3s, box-shadow .3s; }
+        .step:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 24px 40px rgba(58, 10, 10, 0.12); }
+        .step .n { width: 52px; height: 52px; border-radius: 16px; background: var(--wine); color: var(--mustard); font-family: 'Fraunces', serif; font-weight: 900; font-size: 1.5rem; display: grid; place-items: center; margin-bottom: 18px; transform: rotate(-6deg); }
+        .step:nth-child(even) .n { background: var(--olive); }
+        .step h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+        .step p { font-size: 0.9rem; color: var(--ink-soft); }
+
+        /* ===== HORÁRIOS (oliva) ===== */
+        .olive { background: radial-gradient(700px 400px at 0% 100%, rgba(240, 185, 58, 0.14), transparent 60%), linear-gradient(160deg, var(--olive-deep), var(--olive)); color: #fff; }
+        .olive .kicker { color: var(--mustard); }
+        .olive .title em { color: var(--mustard); }
+        .olive .sub { color: #D9E7DA; }
+        .hours-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+        .addr { margin-top: 30px; display: grid; gap: 16px; }
+        .addr div { display: flex; gap: 14px; align-items: flex-start; font-size: 0.95rem; color: #E8F0E8; }
+        .addr i { font-style: normal; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); display: grid; place-items: center; flex-shrink: 0; }
+        .addr strong { display: block; color: #fff; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
+
+        .sched { background: var(--paper); color: var(--ink); border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); }
+        .sched-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 26px; border-bottom: 1px solid #EFE6D3; position: relative; transition: background .2s; }
+        .sched-row:last-child { border-bottom: none; }
+        .sched-row:hover { background: #FFF7E4; }
+        .sched-row .d { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .sched-row .b { font-weight: 800; font-size: 0.83rem; padding: 7px 14px; border-radius: 999px; background: #F5ECDA; color: #8C3B19; white-space: nowrap; }
+        .sched-row .b.ok { background: #DCEBDD; color: var(--olive-deep); }
+        .sched-row.today { background: #FFF1C9; }
+        .sched-row.today::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--wine); }
+        .today-tag { background: var(--wine); color: #fff; font-size: 0.66rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+
+        /* ===== CONTATO ===== */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+        .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 3.5vw, 40px); box-shadow: 0 20px 44px rgba(58, 10, 10, 0.07); }
+        .card h3 { font-size: 1.7rem; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+        .card > p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 22px; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+        .field input, .field textarea { width: 100%; padding: 14px 18px; border: 2px solid #D8CCB4; border-radius: 16px; font-family: inherit; font-size: 0.96rem; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+        .field input:focus, .field textarea:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 5px rgba(122, 28, 28, 0.12); }
+        .field textarea { min-height: 110px; resize: vertical; }
+        .lgpd { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 20px; }
+        .lgpd input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--wine); }
+        .lgpd button { background: none; border: none; color: var(--wine); font-weight: 800; text-decoration: underline; cursor: pointer; font: inherit; font-weight: 800; }
+        .status { margin-top: 12px; font-size: 0.88rem; font-weight: 700; display: none; }
+        .map-card { display: flex; flex-direction: column; }
+        .map-card .map { flex: 1; min-height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+        .map-card iframe { width: 100%; height: 100%; min-height: 300px; border: 0; }
+        .route { margin-top: 16px; font-weight: 800; color: var(--wine); text-decoration: none; }
+        .route:hover { text-decoration: underline; }
+
+        /* ===== CTA FINAL ===== */
+        .big-cta { text-align: center; padding: clamp(70px, 9vw, 120px) 5%; background: var(--cream); position: relative; overflow: hidden; }
+        .big-cta h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.03; font-weight: 900; letter-spacing: -1.5px; max-width: 920px; margin: 0 auto 28px; }
+        .big-cta h2 em { color: var(--wine); font-style: italic; }
+        .big-cta .deco { position: absolute; font-size: clamp(5rem, 12vw, 10rem); opacity: .09; pointer-events: none; }
+        .big-cta .d1 { left: 4%; top: 12%; transform: rotate(-16deg); }
+        .big-cta .d2 { right: 5%; bottom: 8%; transform: rotate(14deg); }
+
+        /* ===== RODAPÉ ===== */
+        .site-footer { background: var(--wine-night); color: #F5F5F4; padding: 60px 5% 26px; overflow: hidden; }
+        .footer-box { max-width: 1240px; margin: 0 auto; }
+        .word { font-family: 'Fraunces', serif; font-weight: 900; font-size: clamp(3rem, 12.5vw, 11rem); line-height: .9; letter-spacing: -3px; color: transparent; -webkit-text-stroke: 1.5px rgba(240, 185, 58, 0.55); margin-bottom: 34px; white-space: nowrap; }
+        .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+        .footer-top p { font-size: 0.88rem; color: #E7E5E4; max-width: 560px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        .footer-links button { background: none; border: none; color: #F5F5F4; font: inherit; font-size: 0.86rem; cursor: pointer; padding: 0; }
+        .footer-links button:hover { color: var(--mustard); text-decoration: underline; }
+        .legal-line { margin-top: 20px; font-size: 0.82rem; color: #E7E5E4; }
+        .footer-copy { margin-top: 16px; font-size: 0.82rem; color: #D6D3D1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        /* ===== FLUTUANTES ===== */
+        .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 2000; height: 62px; padding: 0 22px 0 18px; border-radius: 999px; background: #25D366; color: #fff; display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 0.9rem; box-shadow: 0 14px 30px rgba(37, 211, 102, 0.5); animation: waPulse 2.6s infinite; transition: transform .2s; }
+        .wa-float:hover { transform: scale(1.06); }
+        .wa-float svg { width: 30px; height: 30px; fill: #fff; flex-shrink: 0; }
+        @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55), 0 14px 30px rgba(37, 211, 102, 0.5); } 70%, 100% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0), 0 14px 30px rgba(37, 211, 102, 0.5); } }
+
+        .cookie-bar { position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 920px; margin: 0 auto; padding-right: 0; background: var(--ink); color: #fff; border: 1px solid #57534E; border-radius: 20px; padding: 16px 22px; display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; z-index: 2600; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4); }
+        .cookie-bar.show { display: flex; }
+        .cookie-copy { flex: 1 1 260px; font-size: 0.85rem; color: #E7E5E4; }
+        .cookie-copy button { background: none; border: none; color: #FDE68A; text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; }
+        .cookie-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .c-btn { padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+        .c-accept { background: var(--olive-light); color: #fff; }
+        .c-reject { background: transparent; color: #fff; border-color: #A8A29E; }
+
+        .modal-bg { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.78); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 3500; }
+        .modal-bg.open { display: flex; }
+        .modal-box { background: #fff; width: 100%; max-width: 700px; max-height: 84vh; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; animation: pop .3s ease; }
+        .modal-top { background: linear-gradient(135deg, var(--wine-night), var(--wine)); color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-top h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 800; }
+        .modal-x { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; font-weight: 700; }
+        .modal-content { padding: 24px; overflow-y: auto; font-size: 0.92rem; color: var(--ink-soft); }
+        .modal-content h4 { color: var(--ink); margin: 14px 0 6px; }
+        .modal-content p { margin-bottom: 10px; }
+        .lightbox { background: rgba(20, 6, 6, 0.93); cursor: zoom-out; }
+        .lightbox img { max-width: min(94vw, 1000px); max-height: 88vh; border-radius: 18px; animation: pop .3s ease; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+        @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+        /* ===== REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal { opacity: 1; transform: none; }
+            .tile-info { transform: none; } .tile-info p { opacity: 1; }
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 960px) {
+            .hero-grid, .hours-grid, .contact-grid { grid-template-columns: 1fr; }
+            .main-nav { display: none; }
+            .collage { max-width: 520px; margin: 10px auto 0; width: 100%; }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .row { grid-template-columns: 70px 1fr 46px; }
+            .row p { grid-column: 2 / 3; }
+            .row .arrow { grid-row: 1; grid-column: 3; width: 46px; height: 46px; }
+            .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 230px; }
+            .bento .tile, .bento.filtered .tile { grid-column: span 1; grid-row: span 1; }
+            .bento .t1 { grid-column: span 2; }
+            .tile-info { transform: none; }
+            .tile-info p { opacity: 1; }
+        }
+        @media (max-width: 560px) {
+            .bento { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+            .bento .t1 { grid-column: span 1; }
+            .steps { grid-template-columns: 1fr; }
+            .btn-row .btn { width: 100%; }
+            .sched-row { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+            .wa-float span { display: none; }
+            .wa-float { padding: 0; width: 62px; justify-content: center; }
+            .header-cta { font-size: 0.78rem; padding: 10px 14px; }
+            .logo-link img { height: 42px; }
+            .stamp { width: 100px; height: 100px; right: 0; }
+            .stamp .core { inset: 19px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <span>Rações</span><span>Pescaria</span><span>Chácara</span><span>Fecha às 19:00</span><span>WhatsApp (19) 99314-3979</span><span>Jardim das Flores</span>
+            <span>Rações</span><span>Pescaria</span><span>Chácara</span><span>Fecha às 19:00</span><span>WhatsApp (19) 99314-3979</span><span>Jardim das Flores</span>
+            <span>Rações</span><span>Pescaria</span><span>Chácara</span><span>Fecha às 19:00</span><span>WhatsApp (19) 99314-3979</span><span>Jardim das Flores</span>
+            <span>Rações</span><span>Pescaria</span><span>Chácara</span><span>Fecha às 19:00</span><span>WhatsApp (19) 99314-3979</span><span>Jardim das Flores</span>
+        </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="wrap header-inner">
+            <a href="#topo" class="logo-link" aria-label="Agropet Moreira - Início">
+                <img src="img/logo.png" alt="Logo Agropet Moreira com silhuetas de cachorro e gato em grená">
+                <span class="logo-caption">SÃO JOÃO<br>DA BOA VISTA • SP</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação">
+                <a href="#setores">Setores</a>
+                <a href="#proposta-loja">Proposta da Loja</a>
+                <a href="#horarios">Horários</a>
+                <a href="#atendimento">Atendimento</a>
+            </nav>
+
+            <a href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20no%20Agropet%20Moreira." target="_blank" rel="noopener noreferrer" class="header-cta">WhatsApp (19) 99314-3979</a>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- HERO -->
+        <div class="hero" id="topo">
+            <div class="wrap hero-grid">
+                <div>
+                    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Agropet Moreira • Jardim das Flores</span>
+                    <h1>Tudo para o seu <span class="w">pet<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 13, 110 6 S 170 3, 198 8" fill="none" stroke="#F0B93A" stroke-width="5" stroke-linecap="round"/></svg></span>, a sua <span class="o">pesca</span> e a sua <span class="w">chácara<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 13, 110 6 S 170 3, 198 8" fill="none" stroke="#F0B93A" stroke-width="5" stroke-linecap="round"/></svg></span>.</h1>
+                    <p class="hero-lead">Rações, casinhas, sementes, artigos de pesca, chapéus, botas e utilidades no balcão, com atendimento direto e rápido pelo WhatsApp.</p>
+
+                    <div class="btn-row">
+                        <a href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Agropet%20Moreira%20e%20gostaria%20de%20consultar%20produtos." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Chamar no WhatsApp →</a>
+                        <a href="#setores" class="btn btn-outline">Ver os setores</a>
+                    </div>
+
+                    <div class="hero-facts">
+                        <div class="fact"><strong>Até 19:00</strong>atendimento na loja</div>
+                        <div class="fact"><strong>3 setores</strong>pet, pesca e chácara</div>
+                        <div class="fact"><strong>WhatsApp</strong>(19) 99314-3979</div>
+                    </div>
+                </div>
+
+                <div class="collage">
+                    <div class="pic p1"><img src="img/fachada.jpg" alt="Fachada do Agropet Moreira em São João da Boa Vista com casinhas plásticas, gaiolas e vassouras"></div>
+                    <div class="pic p2"><img src="img/pesca.webp" alt="Varas e caniços de pesca expostos no suporte de madeira da loja"></div>
+                    <div class="pic p3"><img src="img/produtos.webp" alt="Estante laranja completa com diversas linhas de ração pet"></div>
+
+                    <div class="stamp" aria-hidden="true">
+                        <svg class="ring" viewBox="0 0 120 120">
+                            <defs><path id="circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+                            <circle cx="60" cy="60" r="58" fill="#F0B93A"/>
+                            <text font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11.5" letter-spacing="2.6" fill="#260606">
+                                <textPath href="#circ">ATENDIMENTO NO BALCÃO • WHATSAPP •</textPath>
+                            </text>
+                        </svg>
+                        <div class="core"><span>19h<small>FECHA</small></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ticker light" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Rações para cães</span><span>Varas e caniços</span><span>Botas e calças</span><span>Painço vermelho</span><span>Puçás e chapéus</span><span>Casinhas e gaiolas</span>
+                <span>Rações para cães</span><span>Varas e caniços</span><span>Botas e calças</span><span>Painço vermelho</span><span>Puçás e chapéus</span><span>Casinhas e gaiolas</span>
+                <span>Rações para cães</span><span>Varas e caniços</span><span>Botas e calças</span><span>Painço vermelho</span><span>Puçás e chapéus</span><span>Casinhas e gaiolas</span>
+            </div>
+        </div>
+
+        <!-- SETORES (BENTO) -->
+        <section id="setores">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <span class="kicker">Vitrine da loja</span>
+                        <h2 class="title">Conheça os <em>setores</em> do Agropet Moreira</h2>
+                        <p class="sub">Passe o mouse (ou toque) para ver detalhes, clique na foto para ampliar e consulte a disponibilidade no WhatsApp.</p>
+                    </div>
+                    <div class="chips" role="group" aria-label="Categorias da loja">
+                        <button type="button" class="chip-btn active" onclick="filterItems('all', this)">Tudo</button>
+                        <button type="button" class="chip-btn" onclick="filterItems('racao', this)">Rações &amp; Aves</button>
+                        <button type="button" class="chip-btn" onclick="filterItems('pesca', this)">Pescaria</button>
+                        <button type="button" class="chip-btn" onclick="filterItems('chacara', this)">Chácara &amp; Campo</button>
+                    </div>
+                </div>
+
+                <div class="bento" id="showcaseGrid">
+                    <article class="tile t1" data-cat="racao" data-zoom>
+                        <img src="img/sacos.webp" alt="Sacos de ração empilhados no setor pet do Agropet Moreira" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Pet</span>
+                            <h3>Rações para Cães</h3>
+                            <p>Embalagens organizadas para a alimentação diária dos cães.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20ra%C3%A7%C3%B5es%20para%20c%C3%A3es." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t2" data-cat="racao" data-zoom>
+                        <img src="img/produtos.webp" alt="Estante laranja completa com diversas linhas de ração pet" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Pet</span>
+                            <h3>Linha Completa de Rações</h3>
+                            <p>Variedade de linhas e apresentações para pets da casa.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20as%20linhas%20de%20ra%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t3" data-cat="racao" data-zoom>
+                        <img src="img/painço.webp" alt="Divulgação do Painço Vermelho do Agropet Moreira com oferta via WhatsApp" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Oferta</span>
+                            <h3>Painço Vermelho</h3>
+                            <p>Oferta especial consultada diretamente pelo WhatsApp (19) 99314-3979.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20o%20Pain%C3%A7o%20Vermelho." target="_blank" rel="noopener noreferrer">Consultar oferta →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t4" data-cat="pesca" data-zoom>
+                        <img src="img/pesca.webp" alt="Varas e caniços de pesca expostos no suporte de madeira da loja" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Pesca</span>
+                            <h3>Varas e Caniços</h3>
+                            <p>Opções para pescarias em rios, represas e fins de semana.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20varas%20e%20cani%C3%A7os%20de%20pesca." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t5" data-cat="pesca" data-zoom>
+                        <img src="img/pesca2.webp" alt="Painel de acessórios de pesca com boias, linhas, anzóis e lanternas" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Pesca</span>
+                            <h3>Boias, Linhas e Acessórios</h3>
+                            <p>Itens miúdos de pesca, lanternas e utilidades na parede da loja.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20acess%C3%B3rios%20de%20pesca." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t6" data-cat="chacara" data-zoom>
+                        <img src="img/chapeu.webp" alt="Puçás, varas longas e chapéus de palha expostos na loja" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Campo</span>
+                            <h3>Chapéus, Puçás e Campo</h3>
+                            <p>Chapéus de palha, puçás e artigos para o sol, rio e chácara.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20chap%C3%A9us%20e%20pu%C3%A7%C3%A1s." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t7" data-cat="chacara" data-zoom>
+                        <img src="img/calças.webp" alt="Prateleiras com botas, calçados de trabalho, calças jeans e cintos" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Lida</span>
+                            <h3>Botas, Calças e Cintos</h3>
+                            <p>Calçados firmes e vestuário para o trabalho na chácara e no dia a dia.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20botas%20e%20vestu%C3%A1rio%20de%20lida." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+
+                    <article class="tile t8" data-cat="chacara" data-zoom>
+                        <img src="img/fachada.jpg" alt="Fachada com casinhas plásticas, gaiolas e vassouras do Agropet Moreira" loading="lazy">
+                        <div class="tile-info">
+                            <span class="tile-tag">Casa</span>
+                            <h3>Casinhas, Gaiolas e Limpeza</h3>
+                            <p>Acomodações para pets, gaiolas e vassouras para quintal e chácara.</p>
+                            <a class="tile-wa" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20casinhas%2C%20gaiolas%20e%20itens%20da%20loja." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPOSTA -->
+        <section class="dark" id="proposta-loja">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <span class="kicker">Proposta da loja</span>
+                        <h2 class="title">Atendimento <em>prático</em> em São João da Boa Vista</h2>
+                        <p class="sub">Tudo reunido para facilitar a rotina de quem cuida de pets, pesca ou mantém a chácara.</p>
+                    </div>
+                </div>
+
+                <div class="rows">
+                    <a class="row reveal" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20pets%20e%20ra%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
+                        <span class="num">01</span>
+                        <h3>Pets e Rações</h3>
+                        <p>Sacos de ração, casinhas, gaiolas e sementes com atendimento direto na loja e pelo WhatsApp.</p>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="row reveal" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20itens%20de%20pescaria." target="_blank" rel="noopener noreferrer">
+                        <span class="num">02</span>
+                        <h3>Pescaria</h3>
+                        <p>Varas, boias, linhas, anzóis e puçás para montar o material antes de sair.</p>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="row reveal" href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20itens%20para%20ch%C3%A1cara." target="_blank" rel="noopener noreferrer">
+                        <span class="num">03</span>
+                        <h3>Chácara e Lida</h3>
+                        <p>Botas, calças, cintos, chapéus e limpeza para atender a chácara e os animais até às 19:00.</p>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section>
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <span class="kicker">Simples assim</span>
+                        <h2 class="title">Como <em>consultar</em> um produto</h2>
+                        <p class="sub">Em poucos toques você confirma a disponibilidade antes de sair de casa.</p>
+                    </div>
+                </div>
+                <div class="steps">
+                    <div class="step reveal"><div class="n">1</div><h3>Escolha o item</h3><p>Navegue pelos setores e veja o que a loja oferece.</p></div>
+                    <div class="step reveal"><div class="n">2</div><h3>Chame no WhatsApp</h3><p>Toque no botão e envie sua dúvida direto para a loja.</p></div>
+                    <div class="step reveal"><div class="n">3</div><h3>Confirme com a loja</h3><p>Disponibilidade, preço e condições são combinados no atendimento.</p></div>
+                    <div class="step reveal"><div class="n">4</div><h3>Passe na loja</h3><p>Av. Profa. Isette Correa Fontão, 1618, Jardim das Flores.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HORÁRIOS -->
+        <section class="olive" id="horarios">
+            <div class="wrap hours-grid">
+                <div class="reveal">
+                    <span class="kicker">Atendimento na loja</span>
+                    <h2 class="title">Horários de <em>funcionamento</em></h2>
+                    <p class="sub">Aberto ⋅ Fecha às 19:00. Confirme sábado, domingo e feriados pelo WhatsApp.</p>
+
+                    <div class="addr">
+                        <div><i aria-hidden="true">📍</i><span><strong>Endereço</strong>Av. Profa. Isette Correa Fontão, 1618 - Jardim das Flores, São João da Boa Vista - SP, 13876-750</span></div>
+                        <div><i aria-hidden="true">📞</i><span><strong>Telefone / WhatsApp</strong>(19) 99314-3979</span></div>
+                    </div>
+                </div>
+
+                <div class="sched reveal" role="list" aria-label="Horários de funcionamento por dia" id="scheduleCard">
+                    <div class="sched-row" role="listitem" data-day="1"><span class="d">Segunda-feira</span><span class="b ok">Até às 19:00</span></div>
+                    <div class="sched-row" role="listitem" data-day="2"><span class="d">Terça-feira</span><span class="b ok">Até às 19:00</span></div>
+                    <div class="sched-row" role="listitem" data-day="3"><span class="d">Quarta-feira</span><span class="b ok">Até às 19:00</span></div>
+                    <div class="sched-row" role="listitem" data-day="4"><span class="d">Quinta-feira</span><span class="b ok">Até às 19:00</span></div>
+                    <div class="sched-row" role="listitem" data-day="5"><span class="d">Sexta-feira</span><span class="b ok">Até às 19:00</span></div>
+                    <div class="sched-row" role="listitem" data-day="6"><span class="d">Sábado</span><span class="b">Consultar no WhatsApp</span></div>
+                    <div class="sched-row" role="listitem" data-day="0"><span class="d">Domingo e Feriados</span><span class="b">Consultar no WhatsApp</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="atendimento">
+            <div class="wrap contact-grid">
+                <div class="card reveal">
+                    <h3>Fale com o Agropet Moreira</h3>
+                    <p>Formulário adequado à LGPD: pedimos apenas seu nome e o produto ou dúvida para abrir a conversa no WhatsApp.</p>
+
+                    <form id="contact-form" novalidate>
+                        <div class="field">
+                            <label for="nome">Seu nome *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Ex.: Roberto" required autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label for="assunto">Produto ou dúvida *</label>
+                            <textarea id="assunto" name="assunto" placeholder="Ex.: Ração, vara de pesca, bota, itens para chácara..." required></textarea>
+                        </div>
+                        <div class="lgpd">
+                            <input type="checkbox" id="lgpd-ok" required>
+                            <label for="lgpd-ok">
+                                Concordo com o uso destes dados exclusivamente para o atendimento via WhatsApp, conforme a
+                                <button type="button" onclick="openDoc('doc-privacidade')">Política de Privacidade</button> (LGPD).
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar para o WhatsApp →</button>
+                        <p id="form-feedback" class="status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div class="card map-card reveal" id="localizacao">
+                    <h3>Endereço e mapa</h3>
+                    <p>Jardim das Flores, São João da Boa Vista - SP.</p>
+                    <div class="map">
+                        <iframe
+                            title="Mapa do Agropet Moreira em São João da Boa Vista"
+                            src="https://maps.google.com/maps?q=Av.%20Profa.%20Isette%20Correa%20Font%C3%A3o,%201618,%20S%C3%A3o%20Jo%C3%A3o%20da%20Boa%20Vista%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <a class="route" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Profa.%20Isette%20Correa%20Font%C3%A3o%2C%201618%2C%20S%C3%A3o%20Jo%C3%A3o%20da%20Boa%20Vista%20-%20SP">Traçar rota até a loja →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <div class="big-cta">
+            <span class="deco d1" aria-hidden="true">🐾</span>
+            <span class="deco d2" aria-hidden="true">🎣</span>
+            <h2 class="reveal">Precisa de algo para o <em>pet</em>, a <em>pesca</em> ou a <em>chácara</em>?</h2>
+            <a href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Agropet%20Moreira." target="_blank" rel="noopener noreferrer" class="btn btn-mustard">Falar com a loja agora →</a>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+        <div class="footer-box">
+            <div class="word" aria-hidden="true">Agropet Moreira</div>
+            <div class="footer-top">
+                <p>Av. Profa. Isette Correa Fontão, 1618 - Jardim das Flores, São João da Boa Vista - SP, 13876-750 • Aberto ⋅ Fecha às 19:00 • (19) 99314-3979</p>
+                <div class="footer-links">
+                    <button type="button" onclick="openDoc('doc-privacidade')">Política de Privacidade (LGPD)</button>
+                    <button type="button" onclick="openDoc('doc-termos')">Termos de Serviço</button>
+                    <button type="button" onclick="openDoc('doc-reembolso')">Política de Reembolso</button>
+                    <button type="button" onclick="reopenCookie()">Cookies</button>
+                </div>
+            </div>
+
+            <p class="legal-line">
+                <strong>Dados Legais:</strong>
+                Nome Fantasia: Agropet Moreira •
+                Razão Social: [Preencher Razão Social] •
+                CNPJ: [00.000.000/0001-00] •
+                Endereço: Av. Profa. Isette Correa Fontão, 1618 - Jardim das Flores, São João da Boa Vista - SP, 13876-750.
+            </p>
+
+            <div class="footer-copy">
+                <span>© 2026 Agropet Moreira — São João da Boa Vista/SP.</span>
+                <span>Desenvolvido por T.I Solution</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5519993143979?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20no%20Agropet%20Moreira." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.18 1.6 6L4 29l8.1-1.57a12 12 0 0 0 3.94.66C22.68 28.09 28 22.69 28 16.04 28 9.4 22.68 3 16.04 3zm0 22.1c-1.2 0-2.37-.24-3.47-.7l-.5-.2-4.8.93.97-4.67-.22-.5a9.9 9.9 0 0 1-1.5-5.2c0-5.5 4.48-9.98 9.99-9.98 5.5 0 9.97 4.48 9.97 9.98 0 5.5-4.47 10.34-9.94 10.34zm5.47-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+        <span>Fale conosco</span>
+    </a>
+
+    <!-- COOKIES -->
+    <div class="cookie-bar" id="cookieBar" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+        <div class="cookie-copy">
+            <strong>Cookies (LGPD):</strong> Guardamos apenas a sua preferência de privacidade no navegador. Nenhum script de rastreamento externo é carregado sem consentimento. Veja a
+            <button type="button" onclick="openDoc('doc-privacidade')">Política de Privacidade</button>.
+        </div>
+        <div class="cookie-btns">
+            <button type="button" class="c-btn c-reject" onclick="saveCookie('essential')">Apenas Essenciais</button>
+            <button type="button" class="c-btn c-accept" onclick="saveCookie('accepted')">Aceitar</button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="modal-bg lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <!-- MODAIS LEGAIS -->
+    <div class="modal-bg" id="doc-privacidade" role="dialog" aria-modal="true" aria-labelledby="lbl-priv">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="lbl-priv">Política de Privacidade (LGPD)</h3>
+                <button type="button" class="modal-x" onclick="closeDoc('doc-privacidade')" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p><strong>Atualizado em:</strong> Novembro de 2026.</p>
+                <h4>1. Dados Necessários</h4>
+                <p>Coletamos apenas seu nome e a mensagem do produto ou dúvida para iniciar o atendimento via WhatsApp, conforme a Lei nº 13.709/2018 (LGPD).</p>
+                <h4>2. Ausência de Scripts de Rastreamento</h4>
+                <p>Não utilizamos scripts de rastreamento de terceiros. Apenas a preferência de cookies é salva localmente.</p>
+                <h4>3. Contato do Titular</h4>
+                <p>Para dúvidas ou solicitações sobre dados, entre em contato pelo WhatsApp <strong>(19) 99314-3979</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="doc-termos" role="dialog" aria-modal="true" aria-labelledby="lbl-termos">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="lbl-termos">Termos de Serviço</h3>
+                <button type="button" class="modal-x" onclick="closeDoc('doc-termos')" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h4>1. Finalidade</h4>
+                <p>Site informativo para apresentar os setores, endereço, horário de funcionamento e canais de contato do Agropet Moreira em São João da Boa Vista - SP.</p>
+                <h4>2. Estoque e Condições</h4>
+                <p>Disponibilidade de itens, preços e condições de entrega são tratados diretamente no atendimento com a loja.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="doc-reembolso" role="dialog" aria-modal="true" aria-labelledby="lbl-reembolso">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="lbl-reembolso">Política de Reembolso e Trocas</h3>
+                <button type="button" class="modal-x" onclick="closeDoc('doc-reembolso')" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h4>1. Trocas e Devoluções</h4>
+                <p>Seguem o Código de Defesa do Consumidor, mediante comprovante de compra e conferência do estado do produto (especialmente embalagens lacradas).</p>
+                <h4>2. Como Solicitar</h4>
+                <p>Fale com a loja pelo telefone/WhatsApp <strong>(19) 99314-3979</strong> ou presencialmente no endereço informado.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Filtro do bento */
+        function filterItems(cat, btn) {
+            document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const grid = document.getElementById('showcaseGrid');
+            grid.classList.toggle('filtered', cat !== 'all');
+            grid.querySelectorAll('.tile').forEach(t => {
+                t.classList.toggle('hide', !(cat === 'all' || t.dataset.cat === cat));
+            });
+        }
+
+        /* Cookies */
+        const cookieBar = document.getElementById('cookieBar');
+        let savedCookie = null;
+        try { savedCookie = localStorage.getItem('agropet_moreira_cookie'); } catch (e) {}
+        if (!savedCookie) cookieBar.classList.add('show');
+        function saveCookie(val) {
+            try { localStorage.setItem('agropet_moreira_cookie', val); } catch (e) {}
+            cookieBar.classList.remove('show');
+        }
+        function reopenCookie() { cookieBar.classList.add('show'); }
+
+        /* Modais */
+        function openDoc(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('open');
+            const x = el.querySelector('.modal-x');
+            if (x) x.focus();
+        }
+        function closeDoc(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('open');
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+        });
+        document.querySelectorAll('.modal-bg').forEach(bg => {
+            bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+        });
+
+        /* Lightbox */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        document.querySelectorAll('[data-zoom]').forEach(tile => {
+            tile.addEventListener('click', e => {
+                if (e.target.closest('a')) return;
+                const img = tile.querySelector('img');
+                if (!img) return;
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('open');
+            });
+        });
+
+        /* Header ao rolar */
+        const header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+        /* Destaque do dia */
+        (function () {
+            const row = document.querySelector('#scheduleCard .sched-row[data-day="' + new Date().getDay() + '"]');
+            if (!row) return;
+            row.classList.add('today');
+            const tag = document.createElement('span');
+            tag.className = 'today-tag';
+            tag.textContent = 'Hoje';
+            row.querySelector('.d').appendChild(tag);
+        })();
+
+        /* Reveal */
+        const els = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+            }, { threshold: 0.12 });
+            els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+        } else {
+            els.forEach(el => el.classList.add('visible'));
+        }
+
+        /* Formulário -> WhatsApp */
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const assunto = document.getElementById('assunto').value.trim();
+            const ok = document.getElementById('lgpd-ok').checked;
+            const fb = document.getElementById('form-feedback');
+
+            if (!nome || !assunto) {
+                fb.style.display = 'block'; fb.style.color = '#7A1C1C';
+                fb.textContent = 'Preencha seu nome e o produto ou dúvida.';
+                return;
+            }
+            if (!ok) {
+                fb.style.display = 'block'; fb.style.color = '#7A1C1C';
+                fb.textContent = 'Marque o aceite da Política de Privacidade (LGPD).';
+                return;
+            }
+            const msg = `Olá, Agropet Moreira! Meu nome é ${nome}. Gostaria de consultar: ${assunto}`;
+            fb.style.display = 'block'; fb.style.color = '#2F5233';
+            fb.textContent = 'Abrindo o WhatsApp...';
+            window.open(`https://wa.me/5519993143979?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
